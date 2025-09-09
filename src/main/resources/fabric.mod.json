@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "world",
+    "version": "${version}",
+    "name": "height",
+    "description": "",
+    "authors": [],
+    "contact": {},
+    "license": "All-Rights-Reserved",
+    "icon": "assets/world/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-datagen": [
+            "cz.dan.world.client.WorldDataGenerator"
+        ],
+        "client": [
+            "cz.dan.world.client.WorldClient"
+        ],
+        "main": [
+            "cz.dan.world.World"
+        ]
+    },
+    "mixins": [
+        "world.mixins.json",
+        {
+            "config": "world.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "fabric": "*",
+        "minecraft": "${minecraft_version}"
+    }
+}
