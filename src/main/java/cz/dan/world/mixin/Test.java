@@ -3,8 +3,8 @@ package cz.dan.world.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.world.HeightLimitView;
+import net.minecraft.world.chunk.PalettesFactory;
 import net.minecraft.world.chunk.SerializedChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,7 +27,7 @@ public class Test {
     )
     private static void afterNAssignment(
             HeightLimitView world,
-            DynamicRegistryManager registryManager,
+            PalettesFactory palettesFactory,
             NbtCompound nbt,
             CallbackInfoReturnable<SerializedChunk> cir,
             @Local(ordinal = 2) NbtCompound nbtCompound,
